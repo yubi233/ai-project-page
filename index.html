@@ -3,225 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>叶彦彬 · AI 工程项目集</title>
-    <meta name="description" content="AI 全栈工程项目集：多 agent 小说流水线、手机远程控制、AI 头脑风暴、TapTap 游戏与工程设计工具。" />
+    <title>AI 工程项目集</title>
+    <meta name="description" content="六个工程项目：多 agent 小说、手机远控、AI 头脑风暴、TapTap 游戏、3D 攀爬架设计与本地推理。" />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
     <header class="hero">
       <div class="wrap">
         <p class="eyebrow">AI 全栈开发 / 前端开发</p>
-        <h1>叶彦彬 · 工程项目集</h1>
-        <p class="lede">
-          五个独立完成的项目，覆盖多 agent 流水线、远程控制、桌面应用、TapTap 上架游戏与浏览器 3D 工具。
-          每个项目都附可直接打开的演示或安装包。
-        </p>
-        <ul class="facts">
-          <li><span>Go</span> 服务端与插件</li>
-          <li><span>TypeScript</span> 前端与桌面</li>
-          <li><span>Python</span> agent 流水线</li>
-          <li><span>Babylon.js</span> 3D 工具</li>
-        </ul>
+        <h1>AI 工程项目集</h1>
+        <p class="lede">六个项目，简述原理与实现。演示、源码和安装包放在各项目下方。</p>
       </div>
     </header>
 
     <main class="wrap">
-      <!-- 01 -->
       <article class="card" id="novel">
         <div class="card-head">
           <span class="idx">01</span>
-          <div>
-            <h2>多 agent 协作写小说</h2>
-            <p class="sub">可运行、可审计的小说创作流水线</p>
-          </div>
+          <h2>多 agent 协作写小说</h2>
         </div>
-
-        <p>
-          先用模式卡把故事结构推演到场景卡，再让每个角色由独立 agent 扮演：主控只给意图和结果约束，
-          行为由角色本人写，主控不得改写。事实带授权名单、事件带可见范围，建运行即校验。
-          回放区分角色原话、主控裁定、主写组织与作者预置，改坏了能查到哪一步。
-        </p>
-
-        <div class="tags">
-          <span>Python</span><span>多 agent</span><span>167 张模式卡</span><span>可审计回放</span>
-        </div>
-
-        <dl class="metrics">
-          <div><dt>流水线</dt><dd>剧情推演 → 多 agent 起草</dd></div>
-          <div><dt>角色隔离</dt><dd>一角色一上下文，不继承主控会话</dd></div>
-          <div><dt>越权防护</dt><dd><code>known_by</code> / <code>visible_to</code> 白名单装配</dd></div>
-        </dl>
-
-        <div class="actions">
-          <a class="btn primary" href="https://yubi233.github.io/mul-agent-novel/site/" target="_blank" rel="noopener">打开在线演示</a>
-          <a class="btn" href="https://github.com/yubi233/mul-agent-novel" target="_blank" rel="noopener">源码</a>
-        </div>
+        <p><b>原理：</b>把故事推演与正文起草分开，让角色在各自已知的信息内行动。
+          <b>实现：</b>用 Python 串联模式卡、场景卡和角色 agent；按白名单分发事实与事件，回放可追溯到角色发言和主控裁定。</p>
+        <ul class="project-links" aria-label="小说项目链接">
+          <li><a href="https://yubi233.github.io/mul-agent-novel/site/" target="_blank" rel="noopener noreferrer">在线演示</a></li>
+          <li><a href="https://github.com/yubi233/mul-agent-novel" target="_blank" rel="noopener noreferrer">源码</a></li>
+        </ul>
       </article>
 
-      <!-- 02 -->
       <article class="card" id="remote">
         <div class="card-head">
           <span class="idx">02</span>
-          <div>
-            <h2>dsh-phone-remote</h2>
-            <p class="sub">把手机接到本机 dsh 的远程插件</p>
-          </div>
+          <h2>dsh-phone-remote</h2>
         </div>
-
-        <p>
-          DSH Host 插件，一个包分两个半区：Node 侧向中继注册本机、维持出站 WebSocket，把手机 RPC
-          桥接到 DSH；浏览器侧在 web GUI 里注入配对面板，扫码即用。会话列表、流式对话、审批、
-          附件、终端、文件浏览全部经中继转发。默认局域网模式，装完即用，无需单独部署。
-        </p>
-
-        <div class="tags">
-          <span>TypeScript</span><span>cordis 插件</span><span>WebSocket 中继</span><span>扫码配对</span>
-        </div>
-
-        <dl class="metrics">
-          <div><dt>两种模式</dt><dd>局域网（默认）/ 外部 relay</dd></div>
-          <div><dt>面板配置</dt><dd>配对码、设备撤销，无需改配置文件</dd></div>
-          <div><dt>演示说明</dt><dd>纯前端 mock，数据在浏览器内模拟</dd></div>
-        </dl>
-
-        <div class="actions">
-          <a class="btn primary" href="https://yubi233.github.io/dsh-phone-remote/" target="_blank" rel="noopener">打开在线演示</a>
-          <a class="btn" href="https://github.com/yubi233/dsh-phone-remote" target="_blank" rel="noopener">源码</a>
-        </div>
+        <p><b>原理：</b>手机和本机通过中继交换请求，无需让外网直连本机。
+          <b>实现：</b>TypeScript 插件维持出站 WebSocket，将手机 RPC 转给 DSH；配置面板支持扫码配对、撤销设备和切换中继。</p>
+        <p class="note">在线演示仅模拟交互，不建立真实远程会话。</p>
+        <ul class="project-links" aria-label="手机远控项目链接">
+          <li><a href="https://yubi233.github.io/dsh-phone-remote/" target="_blank" rel="noopener noreferrer">在线演示</a></li>
+          <li><a href="https://github.com/yubi233/dsh-phone-remote" target="_blank" rel="noopener noreferrer">源码</a></li>
+        </ul>
       </article>
 
-      <!-- 03 -->
       <article class="card" id="brainstorm">
         <div class="card-head">
           <span class="idx">03</span>
-          <div>
-            <h2>AI 头脑风暴</h2>
-            <p class="sub">本地优先的桌面头脑风暴应用</p>
-          </div>
+          <h2>AI 头脑风暴</h2>
         </div>
-
-        <p>
-          Go + Next.js 单体仓库：三步式创建流程、六轴发言人维度（EI / SN / TF / JP / RA / CC）、
-          流式轮次输出、共享记忆与会话摘要。数据存本机 SQLite，凭据不出本机。
-          Runner 支持 mock / codex / claude_code / mimocode，另有 dry-run 模式不消耗额度。
-        </p>
-
-        <div class="tags">
-          <span>Go 1.23</span><span>Next.js 15</span><span>SQLite</span><span>Electron</span><span>Puppeteer E2E</span>
-        </div>
-
-        <dl class="metrics">
-          <div><dt>发言人维度</dt><dd>六个可调轴，非单一温度参数</dd></div>
-          <div><dt>可验收</dt><dd>桌面验证套件含浏览器断言与报告</dd></div>
-          <div><dt>导出</dt><dd>Markdown / JSON</dd></div>
-        </dl>
-
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/yubi233/brainstorm-agent/releases/download/v1.0.1/brainstormAgent-android-release.apk" target="_blank" rel="noopener">下载 Android APK</a>
-          <a class="btn" href="https://github.com/yubi233/brainstorm-agent/releases/tag/v1.0.1" target="_blank" rel="noopener">全部安装包</a>
-          <a class="btn" href="https://github.com/yubi233/brainstorm-agent" target="_blank" rel="noopener">源码</a>
-        </div>
+        <p><b>原理：</b>给发言者配置不同的思考维度，按轮次展开讨论。
+          <b>实现：</b>Go + Next.js 编排与流式输出，SQLite 保存会话和分支；推理接口可切换，桌面端用 Electron 打包。</p>
+        <ul class="project-links" aria-label="头脑风暴项目链接">
+          <li><a href="https://github.com/yubi233/brainstorm-agent/releases/download/v1.0.1/brainstormAgent-android-release.apk" target="_blank" rel="noopener noreferrer">Android APK</a></li>
+          <li><a href="https://github.com/yubi233/brainstorm-agent/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">发布页</a></li>
+          <li><a href="https://github.com/yubi233/brainstorm-agent" target="_blank" rel="noopener noreferrer">源码</a></li>
+        </ul>
       </article>
 
-      <!-- 04 -->
       <article class="card" id="taptap">
         <div class="card-head">
           <span class="idx">04</span>
-          <div>
-            <h2>TapTap 游戏：蚂蚁吃吃吃</h2>
-            <p class="sub">像素风增量放置，已上架 TapTap</p>
-          </div>
+          <h2>蚂蚁吃吃吃</h2>
         </div>
-
-        <p>
-          一款像素风增量 / 放置游戏：招募蚂蚁、堆数值成长。从玩法机制、数值曲线到像素素材、
-          程序化音效与上架物料，整条链路都在 dsh 的 skill 体系里完成。
-        </p>
-
-        <div class="tags">
-          <span>TapTap 制造</span><span>UrhoX + Lua</span><span>像素风</span><span>增量 / 放置</span>
-        </div>
-
-        <h3 class="h3">支撑这套产线的 skill 体系</h3>
-        <p class="note">
-          七个 skill 分工明确：设计判断、手感调校、素材管线、特效、引擎开发、音频、上架各管一段，
-          避免一个 skill 什么都做。
-        </p>
-
-        <ul class="skills">
-          <li>
-            <code>game-design-expert</code>
-            <span>引擎无关的设计决策手册：核心循环、经济与数值曲线、增量阶段与转生、关卡节奏、品类选型。只做设计判断，不碰引擎实现。</span>
-          </li>
-          <li>
-            <code>game-feel</code>
-            <span>打击感专项：顿帧、屏幕震动、击退、受击抖动、运镜，以及「这一拳没分量」这类问题的诊断口径。</span>
-          </li>
-          <li>
-            <code>game-sprite-pipeline</code>
-            <span>AI 生图到落地的完整管线：风格块与密度锁、内容感知切帧、28 色量化、脚底锚点、Godot 接入与上屏 1:1 验收。</span>
-          </li>
-          <li>
-            <code>pixelfx</code>
-            <span>像素特效即代码：244 个特效、20 个分类，每个都是 JS 函数、零图片资源，可换色/镜像/换种子/导出序列帧。</span>
-          </li>
-          <li>
-            <code>tapmarker-dev</code>
-            <span>TapTap Maker 工程开发与调试：平台能力地图、成就与排行榜落地、3D 与可破坏地形、GPU 流体、真机验收与数值压测。</span>
-          </li>
-          <li>
-            <code>game-audio-generation</code>
-            <span>程序化音频：离线 PCM16 WAV 生成、Lua 事件与声源池、无缝风声/光束声，不擅自替换正式 BGM。</span>
-          </li>
-          <li>
-            <code>taptap-publishing</code>
-            <span>上架知识库：资质档位判定、上线形态辨析、Maker MCP 通信、小游戏前置备案、广告变现与审核周期。</span>
-          </li>
+        <p><b>原理：</b>以招募和成长推动放置循环。
+          <b>实现：</b>TapTap 制造 + Lua。</p>
+        <p class="note">DSH 技能：<code>game-design-expert</code>、<code>game-feel</code>、<code>game-sprite-pipeline</code>、<code>pixelfx</code>、<code>tapmarker-dev</code>、<code>game-audio-generation</code>、<code>taptap-publishing</code>。</p>
+        <ul class="project-links" aria-label="游戏项目链接">
+          <li><a href="https://www.taptap.cn/app/1010869" target="_blank" rel="noopener noreferrer">在 TapTap 查看</a></li>
         </ul>
-
-        <div class="actions">
-          <a class="btn primary" href="https://www.taptap.cn/app/1010869" target="_blank" rel="noopener">在 TapTap 查看</a>
-        </div>
       </article>
 
-      <!-- 05 -->
       <article class="card" id="climb">
         <div class="card-head">
           <span class="idx">05</span>
-          <div>
-            <h2>汀爸攀爬架设计工具</h2>
-            <p class="sub">类 Quadro 模块化管件的浏览器 3D 设计台</p>
-          </div>
+          <h2>汀爸攀爬架设计工具</h2>
         </div>
+        <p><b>原理：</b>把管件能否拼装转成接头孔位和方向约束。
+          <b>实现：</b>用 Babylon.js 做程序化建模、拖拽吸附和自动铺板，从模型计算占地、总高和物料清单。</p>
+        <figure class="project-preview">
+          <img src="./assets/climbing-frame-preview.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="攀爬架工具的实际页面：3D 管件、占地与尺寸标注" />
+          <figcaption>工具实拍 · 3D 尺寸预览</figcaption>
+        </figure>
+        <ul class="project-links" aria-label="攀爬架项目链接">
+          <li><a href="https://yubi.monster/" target="_blank" rel="noopener noreferrer">打开设计工具</a></li>
+          <li><a href="https://github.com/yubi233/3d_climbing_frame" target="_blank" rel="noopener noreferrer">源码</a></li>
+        </ul>
+        <p class="note">微信小程序：汀爸攀爬架工具</p>
+      </article>
 
-        <p>
-          拖拽画管、接头按几何自动生成、四边成框铺板，全程按真实出货清单的库存扣件，随时看 BOM。
-          预览模式按地面投影圈出互不重叠的落地区块，标出整体占地、总高与分块尺寸，方便对照家里空间。
-          Babylon.js 全程序化建模，单文件离线可用。
-        </p>
-
-        <div class="tags">
-          <span>Babylon.js</span><span>Vite 单文件</span><span>3D 交互</span><span>BOM 对账</span><span>微信小程序</span>
+      <article class="card" id="vibe">
+        <div class="card-head">
+          <span class="idx">06</span>
+          <h2>wechatvibe-replica</h2>
         </div>
-
-        <dl class="metrics">
-          <div><dt>交互精度</dt><dd>18 个格方向候选，触屏 18px 指尖容差</dd></div>
-          <div><dt>数据来源</dt><dd>零件表 = 真实出货清单，库存实时扣减</dd></div>
-          <div><dt>存档</dt><dd>导出 / 导入 <code>.quadro.json</code>，错误带 JSON Pointer 定位</dd></div>
-        </dl>
-
-        <div class="actions">
-          <a class="btn primary" href="https://yubi.monster/" target="_blank" rel="noopener">打开设计工具</a>
-          <span class="btn ghost">微信小程序：汀爸攀爬架工具</span>
-          <a class="btn" href="https://github.com/yubi233/3d_climbing_frame" target="_blank" rel="noopener">源码</a>
-        </div>
+        <p>本地推理引擎的 macOS 移植验证。截图待补充。</p>
       </article>
     </main>
-
-    <footer class="foot">
-      <div class="wrap">
-        <p>以上项目均为个人独立完成。演示页为静态 mock 的，已在对应项目内注明。</p>
-      </div>
-    </footer>
   </body>
 </html>
