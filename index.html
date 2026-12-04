@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 工程项目集</title>
     <meta name="description" content="五个工程项目：多智能体小说、手机远控、TapTap 制造游戏开发工作流、3D 攀爬架设计、AI 头脑风暴。" />
-    <link rel="stylesheet" href="./assets/style.css?v=12" />
+    <link rel="stylesheet" href="./assets/style.css?v=13" />
     <script type="module" src="./assets/image-preview.js"></script>
   </head>
   <body>
@@ -144,16 +144,29 @@
 
       <article class="card" id="brainstorm">
         <header class="card-head">
-          <p class="card-meta"><span class="idx">05</span> AI 应用</p>
+          <p class="card-meta"><span class="idx">05</span> AI Agent应用</p>
           <h3>AI 头脑风暴</h3>
         </header>
         <dl class="project-summary">
           <dt>技术栈</dt><dd>桌面：Go、Next.js、Electron；Android：Flutter / Dart。两端均用 SQLite。</dd>
           <dt>实现逻辑</dt><dd>桌面端由 Go 编排发言，Next.js 流式呈现；安卓版由 Dart 在手机端编排轮次，直连小米 MiMo API 接收流式回复，会话存本地。</dd>
         </dl>
+        <div class="preview-gallery brainstorm-gallery" role="group" aria-label="AI 头脑风暴 Android 实拍">
+          <figure class="project-preview">
+            <img src="./assets/brainstorm-speaker-config.webp" width="1200" height="2568" loading="lazy" decoding="async" alt="AI 头脑风暴 Android 实拍：用滑块配置发言人的风险偏好、冲突风格等维度" />
+            <figcaption>发言人配置</figcaption>
+          </figure>
+          <figure class="project-preview">
+            <img src="./assets/brainstorm-discussion.webp" width="1200" height="2563" loading="lazy" decoding="async" alt="AI 头脑风暴 Android 实拍：破局发散者和证据校准官依次发言" />
+            <figcaption>多角色讨论</figcaption>
+          </figure>
+          <figure class="project-preview">
+            <img src="./assets/brainstorm-agent-profile.webp" width="1200" height="2572" loading="lazy" decoding="async" alt="AI 头脑风暴 Android 实拍：查看破局发散者的职责、发言策略和辅助倾向" />
+            <figcaption>角色策略</figcaption>
+          </figure>
+        </div>
         <ul class="project-links" aria-label="头脑风暴项目链接">
           <li><a href="https://github.com/yubi233/brainstorm-agent/releases/download/v1.0.1/brainstormAgent-android-release.apk" target="_blank" rel="noopener noreferrer"><span class="link-label">Android APK</span> <span class="link-url">https://github.com/yubi233/brainstorm-agent/releases/download/v1.0.1/brainstormAgent-android-release.apk</span></a></li>
-          <li><a href="https://github.com/yubi233/brainstorm-agent/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer"><span class="link-label">发布页</span> <span class="link-url">https://github.com/yubi233/brainstorm-agent/releases/tag/v1.0.1</span></a></li>
           <li><a href="https://github.com/yubi233/brainstorm-agent" target="_blank" rel="noopener noreferrer"><span class="link-label">桌面端源码</span> <span class="link-url">https://github.com/yubi233/brainstorm-agent</span></a></li>
         </ul>
       </article>
