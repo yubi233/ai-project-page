@@ -15,6 +15,8 @@ python3 -m http.server 8000
 
 直接改 `index.html` 与 `assets/style.css`，推送到 `main` 即生效。
 
+截图优先从 `https://assets.yubi.monster/portfolio/v1/` 加载；加载报错时，缩略图和放大预览都会尝试 GitHub Pages 上的同一张图。`assets/` 中的图片副本需保留。更新截图时，先在图片源上传新版本路径，再更新 `index.html` 的 `src` 和 `data-fallback-src`；不要覆盖已设置长期缓存的图片 URL。
+
 ## 收录的项目
 
 | 项目 | 演示 | 源码 |
