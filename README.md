@@ -23,6 +23,6 @@ python3 -m http.server 8000
 | --- | --- | --- |
 | 多 agent 协作写小说 | [演示](https://yubi233.github.io/mul-agent-novel/site/) | [源码](https://github.com/yubi233/mul-agent-novel) |
 | dsh-phone-remote | [演示](https://yubi233.github.io/dsh-phone-remote/) | [源码](https://github.com/yubi233/dsh-phone-remote) |
-| TapTap 制造游戏开发工作流 | 成品示例：[蚂蚁吃吃吃（TapTap）](https://www.taptap.cn/app/1010869) | - |
+| TapTap 制造游戏开发工作流 | 成品示例：[蚂蚁吃吃吃（TapTap）](https://www.taptap.cn/app/1010869) · [指尖御兽师（TapTap）](https://www.taptap.cn/app/1027068) | - |
 | 汀爸攀爬架设计工具 | [网页端](https://yubi.monster/) · 微信小程序「汀爸攀爬架工具」 · [网页端截图](assets/climbing-frame-preview.jpg) | 未开源 |
 | AI 头脑风暴 | [Android APK（Flutter）](https://github.com/yubi233/brainstorm-agent/releases/download/v1.0.1/brainstormAgent-android-release.apk) | [桌面端源码](https://github.com/yubi233/brainstorm-agent) |

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 工程项目集</title>
     <meta name="description" content="五个工程项目：多智能体小说、手机远控、TapTap 制造游戏开发工作流、3D 攀爬架设计、AI 头脑风暴。" />
-    <link rel="stylesheet" href="./assets/style.css?v=13" />
+    <link rel="stylesheet" href="./assets/style.css?v=14" />
     <script type="module" src="./assets/image-preview.js?v=2"></script>
   </head>
   <body>
@@ -102,18 +102,25 @@
             <dt>技术栈</dt><dd>TapTap 制造（UrhoX / Lua）</dd>
             <dt>实现逻辑</dt><dd>按玩法设计、素材制作、开发调试和送审任务选用相应的 Skill，将素材和脚本集成到游戏工程。</dd>
           </dl>
-          <p class="workflow-intro">部分 Skill 示例</p>
-          <dl class="skill-list" aria-label="部分游戏开发 Skill 示例">
+          <section class="skill-highlight" aria-labelledby="tap-maker-skills">
+            <h4 id="tap-maker-skills">TapTap 制造专项 Skill</h4>
+            <dl class="skill-list">
+              <div><dt><code>tap-maker-workflow</code></dt><dd>tapmaker 全流程工作流</dd></div>
+              <div><dt><code>tapmarker-dev</code></dt><dd>本地开发相关 rag 知识库，增加了多个模板，踩坑经历。还包括广告接入，成就接入等taptap sdk集成。</dd></div>
+              <div><dt><code>taptap-publishing</code></dt><dd>发布相关知识库，对接了 tap maker mcp 服务</dd></div>
+            </dl>
+          </section>
+          <p class="workflow-intro">通用游戏开发 Skill 示例</p>
+          <dl class="skill-list" aria-label="通用游戏开发 Skill 示例">
             <div><dt><code>game-design-expert</code></dt><dd>设计玩法与数值</dd></div>
             <div><dt><code>game-feel</code></dt><dd>调校打击反馈</dd></div>
             <div><dt><code>game-sprite-pipeline</code></dt><dd>生成并切分像素素材</dd></div>
             <div><dt><code>pixelfx</code></dt><dd>程序化像素特效</dd></div>
             <div><dt><code>game-audio-generation</code></dt><dd>生成音效与环境音</dd></div>
-            <div><dt><code>tapmarker-dev</code></dt><dd>Maker 开发与调试</dd></div>
-            <div><dt><code>taptap-publishing</code></dt><dd>上架资质与送审</dd></div>
           </dl>
           <ul class="project-links" aria-label="游戏工作流成品示例">
             <li><a href="https://www.taptap.cn/app/1010869" target="_blank" rel="noopener noreferrer"><span class="link-label">成品示例：蚂蚁吃吃吃 · TapTap</span> <span class="link-url">https://www.taptap.cn/app/1010869</span></a></li>
+            <li><a href="https://www.taptap.cn/app/1027068" target="_blank" rel="noopener noreferrer"><span class="link-label">成品示例：指尖御兽师 · TapTap</span> <span class="link-url">https://www.taptap.cn/app/1027068</span></a></li>
           </ul>
         </div>
         <figure class="project-preview">
