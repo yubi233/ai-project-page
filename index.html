@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 工程项目集</title>
     <meta name="description" content="五个工程项目：多智能体小说、手机远控、TapTap 制造游戏开发工作流、3D 攀爬架设计、AI 头脑风暴。" />
-    <link rel="stylesheet" href="./assets/style.css?v=14" />
+    <link rel="stylesheet" href="./assets/style.css?v=15" />
     <script type="module" src="./assets/image-preview.js?v=2"></script>
   </head>
   <body>
@@ -54,14 +54,15 @@
         </ul>
       </article>
 
-      <article class="card card-gallery" id="remote">
+      <article class="card card-gallery card-case-study" id="remote">
         <header class="card-head">
-          <p class="card-meta"><span class="idx">02</span> 远程控制</p>
+          <p class="card-meta"><span class="idx">02</span> AI 应用案例</p>
           <h3>dsh-phone-remote</h3>
         </header>
+        <p class="case-study-intro">DeepSeek Harness的手机 Web 远控项目，内网穿透+RPC 映射+状态同步。</p>
         <dl class="project-summary">
           <dt>技术栈</dt><dd>TypeScript、Cordis、WebSocket</dd>
-          <dt>实现逻辑</dt><dd>扫码配对后，手机请求经 WebSocket 中继转给本机 DSH；本机主动连接中继，无需向公网开放端口。</dd>
+          <dt>解决痛点</dt><dd>相较于成熟的 happy-code(codex和 claude code 的远控)能实现更完备的远控功能，会话层和工作区完全共通，而且对dsh已有功能几乎全面支持。</dd>
         </dl>
         <div class="preview-gallery phone-gallery" role="group" aria-label="dsh-phone-remote 手机实拍">
           <figure class="project-preview">
