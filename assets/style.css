@@ -161,6 +161,30 @@ main.wrap { padding-block: clamp(22px, 3vw, 34px) clamp(32px, 6vw, 70px); }
 .project-summary dd { overflow-wrap: anywhere; }
 .card .note { color: var(--muted); font-size: 12px; }
 
+.architecture-tree {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.architecture-tree h4 {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent-hover);
+  font-size: 14px;
+}
+
+.architecture-tree pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font: 13px/1.65 var(--mono);
+}
+
+.architecture-tree pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
 .card-case-study {
   border-color: #cbbce9;
   border-block-start: 4px solid var(--accent);

@@ -21,6 +21,7 @@ python3 -m http.server 8000
 
 | 项目 | 演示 | 源码 |
 | --- | --- | --- |
+| 小说工作台 novel-harness | 暂无公开演示链接 | — |
 | 多 agent 协作写小说 | [演示](https://yubi233.github.io/mul-agent-novel/site/) | [源码](https://github.com/yubi233/mul-agent-novel) |
 | dsh-phone-remote | [演示](https://yubi233.github.io/dsh-phone-remote/) | [源码](https://github.com/yubi233/dsh-phone-remote) |
 | TapTap 制造游戏开发工作流 | 成品示例：[蚂蚁吃吃吃（TapTap）](https://www.taptap.cn/app/1010869) · [指尖御兽师（TapTap）](https://www.taptap.cn/app/1027068) | - |

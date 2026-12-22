@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 工程项目集</title>
-    <meta name="description" content="五个工程项目：多智能体小说、手机远控、TapTap 制造游戏开发工作流、3D 攀爬架设计、AI 头脑风暴。" />
-    <link rel="stylesheet" href="./assets/style.css?v=15" />
+    <meta name="description" content="六个工程项目：小说工作台、多智能体小说、手机远控、TapTap 制造游戏开发工作流、3D 攀爬架设计、AI 头脑风暴。" />
+    <link rel="stylesheet" href="./assets/style.css?v=16" />
     <script type="module" src="./assets/image-preview.js?v=2"></script>
   </head>
   <body>
@@ -15,9 +15,9 @@
         <div class="hero-content">
           <div>
             <h1>AI 工程项目集</h1>
-            <p class="lede">从多智能体协作到游戏流水线，介绍五个项目的技术栈与实现逻辑。</p>
+            <p class="lede">从小说工作台到游戏开发工作流，介绍六个项目的技术栈与实现逻辑。</p>
           </div>
-          <div class="hero-index" aria-hidden="true"><span>05</span><small>PROJECTS</small></div>
+          <div class="hero-index" aria-hidden="true"><span>06</span><small>PROJECTS</small></div>
         </div>
       </div>
     </header>
@@ -29,9 +29,51 @@
       </div>
 
       <div class="project-grid">
+      <article class="card card-gallery" id="novel-harness">
+        <header class="card-head">
+          <p class="card-meta"><span class="idx">01</span> AI Agent 项目</p>
+          <h3>小说工作台 novel-harness</h3>
+        </header>
+        <dl class="project-summary">
+          <dt>项目介绍</dt><dd>用 langGraph 打造过 agent loop，进行了小说特化的上下文管理，用 mcp 把 agent 能力开放给外部 AI 应用。其中每个小说项目都会构建自己独有的向量知识库。</dd>
+          <dt>技术栈</dt><dd>前端：Vue 3、Vue Router、Pinia；本地服务：TypeScript、Node.js、Hono；知识检索：Python、FastAPI、LanceDB、SQLite FTS5；存储：Markdown、SQLite；桌面端：Electron。</dd>
+          <dt>上下文管理</dt><dd>按写作范围筛选资料，再按 token 预算分层装入设定、单元卡、前文与检索命中。原文按需读取，避免每轮重复发送整本资料。</dd>
+          <dt>对外能力</dt><dd>通过 stdio MCP，授权的外部 AI 应用可领取写作任务、读取任务上下文并提交候选。候选由作者审阅后采纳，不直接修改原稿。</dd>
+        </dl>
+        <section class="architecture-tree" aria-labelledby="novel-harness-architecture">
+          <h4 id="novel-harness-architecture">架构树</h4>
+          <pre tabindex="0" aria-labelledby="novel-harness-architecture">浏览器 / Electron 窗口（Vue 3）
+        │ 同源 HTTP + SSE（只监听回环地址）
+        ▼
+Node / Hono 工作台服务（apps/local，随机作者令牌 + 同源校验）
+   ├─ 作品与稿件：Markdown 读取/保存、快照、版本、提案审阅
+   ├─ 创作助手：runLocalAssistant → runAgentLoop（LangGraph.js StateGraph）
+   ├─ 模型网关：AI SDK 调 OpenAI 兼容渠道；ZCode / DSH 渠道可选导入
+   ├─ 数据：workspace.sqlite（会话、稿版、提案、裁决、用量…）
+   └─ 知识服务客户端：KnowledgeWorker（spawn Python 子进程）
+              │ 回环 HTTP + 每次启动生成的 bearer token
+              ▼
+Python FastAPI worker（apps/knowledge）
+   ├─ LangGraph：index_graph / extract_graph / review_graph
+   ├─ SQLite FTS5 / SQLite 检查点 / LanceDB 向量 / 业务 SQLite
+   ├─ HanLP NER、sentence-transformers(BGE) 嵌入
+   └─ 只接受获准根目录中的 Markdown，调用 Node 内部 LLM 网关</pre>
+        </section>
+        <div class="preview-gallery" aria-label="小说工作台界面截图">
+          <figure class="project-preview">
+            <img src="./assets/novel-harness-edit.webp" width="2824" height="1718" loading="lazy" decoding="async" alt="小说工作台改文界面：左侧作品资料树，中间正文与改文差异标注，右侧 AI 裁决面板与改动位置" />
+            <figcaption>改文 · 修改差异</figcaption>
+          </figure>
+          <figure class="project-preview">
+            <img src="./assets/novel-harness-context.webp" width="760" height="866" loading="lazy" decoding="async" alt="小说工作台上下文管理面板：显示窗口占用百分比，以及系统提示词、工具定义、对话消息和引用上下文包的分层 Token 预算" />
+            <figcaption>上下文管理 · Token 预算与检索命中</figcaption>
+          </figure>
+        </div>
+      </article>
+
       <article class="card card-gallery" id="novel">
         <header class="card-head">
-          <p class="card-meta"><span class="idx">01</span> AI 工作流</p>
+          <p class="card-meta"><span class="idx">02</span> AI 工作流</p>
           <h3>多 agent 协作写小说</h3>
         </header>
         <dl class="project-summary">
@@ -56,7 +98,7 @@
 
       <article class="card card-gallery card-case-study" id="remote">
         <header class="card-head">
-          <p class="card-meta"><span class="idx">02</span> AI 应用案例</p>
+          <p class="card-meta"><span class="idx">03</span> AI 应用案例</p>
           <h3>dsh-phone-remote</h3>
         </header>
         <p class="case-study-intro">DeepSeek Harness的手机 Web 远控项目，内网穿透+RPC 映射+状态同步。</p>
@@ -96,7 +138,7 @@
       <article class="card card-workflow" id="taptap">
         <div class="feature-copy">
           <header class="card-head">
-            <p class="card-meta"><span class="idx">03</span> 游戏制作</p>
+            <p class="card-meta"><span class="idx">04</span> 游戏制作</p>
             <h3>TapTap 制造游戏开发工作流</h3>
           </header>
           <dl class="project-summary">
@@ -132,7 +174,7 @@
       <article class="card card-feature" id="climb">
         <div class="feature-copy">
           <header class="card-head">
-            <p class="card-meta"><span class="idx">04</span> 网页端 / 微信小程序</p>
+            <p class="card-meta"><span class="idx">05</span> 网页端 / 微信小程序</p>
             <h3>汀爸攀爬架设计工具</h3>
           </header>
           <dl class="project-summary">
@@ -152,7 +194,7 @@
 
       <article class="card" id="brainstorm">
         <header class="card-head">
-          <p class="card-meta"><span class="idx">05</span> AI Agent应用</p>
+          <p class="card-meta"><span class="idx">06</span> AI Agent应用</p>
           <h3>AI 头脑风暴</h3>
         </header>
         <dl class="project-summary">
